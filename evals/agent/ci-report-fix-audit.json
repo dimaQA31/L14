@@ -13,5 +13,7 @@
     "github_writes": 0
   },
   "workflow_sha256": "400dcc0f75ae7d3604ab9f6cb0a803cea63bb7008b1d6d57915794f7dc054657",
-  "live_d19_ci_rerun_verified": false
+  "live_d19_ci_rerun_verified": true,
+  "live_d19_verified_at": "2026-12-15T22:55:31+00:00",
+  "live_d19_evidence": "evals/agent/ci-live-fixed-audit.json"
 }

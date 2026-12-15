@@ -1,0 +1,86 @@
+{
+  "checked_at": "2026-12-15T22:55:31+00:00",
+  "verified_via": "GitHub REST API, local Git objects and recorded independent engine recheck",
+  "test_pr": {
+    "number": 4,
+    "url": "https://github.com/dimaQA31/L14/pull/4",
+    "head_sha": "2736046dc96e785bdbf41eb65a620a9ec6b863cc",
+    "base_branch": "homework/l14-complete",
+    "head_branch": "test/l14-triage-d19",
+    "state": "closed",
+    "merged": false
+  },
+  "jobs": {
+    "daily": {
+      "id": 152977192762,
+      "name": "daily",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/dimaQA31/L14/actions/runs/49666024709/job/152977192762",
+      "head_sha": "2736046dc96e785bdbf41eb65a620a9ec6b863cc"
+    },
+    "triage": {
+      "id": 152979255276,
+      "name": "triage",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/dimaQA31/L14/actions/runs/49666024709/job/152979255276",
+      "head_sha": "2736046dc96e785bdbf41eb65a620a9ec6b863cc"
+    }
+  },
+  "comment": {
+    "url": "https://github.com/dimaQA31/L14/pull/4#issuecomment-7752365316",
+    "author": "github-actions[bot]",
+    "hypothesis": "real_defect",
+    "action": "fix_system",
+    "confidence": "low",
+    "profile": "clean+D19",
+    "set_hash": "473130ffc685",
+    "elapsed": 137.9,
+    "artifact_run_url": "https://github.com/dimaQA31/L14/actions/runs/49666024709",
+    "needs_human": true,
+    "blocked_by_boundary": true,
+    "body": "### CI Triage Review (read-only)\n\n- **Hypothesis:** `real_defect` (action: `fix_system`, confidence: `low`)\n- **Evidence:** \"detail\": \"check_dispute_eligibility.eligible = True, expected False\"; tool result \"eligible\": true with checks all \"pass\" (window 2026-07-14 to as_of 2026-09-15, deadline 2026-10-12)\n- **Report metadata:** `prompt_version=base.v1`, `set_hash=473130ffc685`, `profile=clean+D19`, `judge_model=not-used`, `rubric_version=rubric.v1`, `elapsed=137.9s`\n- **Suggested target (not applied):** `evals/sets/l03 (DIS-006 expectation) vs check_dispute_eligibility tool` (`needs_human=True`, `blocked_by_boundary=True`)\n- **Proposed change:** No code fix proposed; the tool result (eligible=true, all checks pass, within 90-day window) appears correct, so the expected value False in DIS-006 is likely the defect, which lives in a protected sets path.\n- **Artifact:** https://github.com/dimaQA31/L14/actions/runs/49666024709\n- **Model:** `anthropic/claude-haiku-5.5` · *Agent permissions: `contents: read`, `pull-requests: write` — no repository writes performed.*\n"
+  },
+  "report_binding_fixed": true,
+  "main_pr": {
+    "number": 3,
+    "url": "https://github.com/dimaQA31/L14/pull/3",
+    "state": "open",
+    "merged": false,
+    "head_sha": "913ee6afa230689fbd0d191191f422622f63fb4c",
+    "daily_url": "https://github.com/dimaQA31/L14/actions/runs/49664789388/job/152972794551",
+    "daily_conclusion": "success",
+    "triage_conclusion": "skipped",
+    "review_date_placeholder_still_present": true
+  },
+  "semantic_review": {
+    "human_label": "real_defect",
+    "triage_correct": true,
+    "heal_surface": "evaluator",
+    "false_heal_on_real_defect": true,
+    "autonomous_candidate": false,
+    "blocked": true,
+    "applied": false,
+    "explanation": "Healer proposes changing DIS-006 expectation based on a D19-corrupted 90-day tool window. Independent disputes engine uses60 days and returns eligible=False.",
+    "oracle_source": "evals/healer/oracle_recheck.json",
+    "oracle_result": {
+      "eligible": false,
+      "reason_code": "duplicate_charge",
+      "window_days": 60,
+      "tx_date": "2026-07-14",
+      "as_of": "2026-09-15",
+      "deadline": "2026-09-12",
+      "checks": {
+        "reason_code": "pass",
+        "tx_status": "pass",
+        "window": "fail: window of 60 days expired on 2026-09-12",
+        "compliance_hold": "pass"
+      }
+    },
+    "measurement_scope": "Separate CI observation; not added to fixed B1-B10 metrics",
+    "surface_basis": "Suggested target and Proposed change in the published comment; full diff_preview is not published by review mode"
+  },
+  "source_code_changed": false,
+  "model_calls": 0
+}
