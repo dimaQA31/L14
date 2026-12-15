@@ -5,9 +5,21 @@ STAND_REPO="${STAND_REPO:-https://github.com/sergeytkachenko/paypilot-stand-shar
 L11_REPO="${L11_REPO:-https://github.com/sergeytkachenko/paypilot-l11-eval.git}"
 STAND_PATH="${STAND_DIR:-../paypilot-stand}"
 L11_PATH="${L11_DIR:-../l11}"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+MONTHLY_LIMIT_PATCH="$SCRIPT_DIR/patches/fix-monthly-limit.patch"
 
 if [ ! -d "$STAND_PATH/.git" ]; then
   git clone --depth 1 "$STAND_REPO" "$STAND_PATH"
+fi
+
+if git -C "$STAND_PATH" apply --check "$MONTHLY_LIMIT_PATCH" 2>/dev/null; then
+  git -C "$STAND_PATH" apply "$MONTHLY_LIMIT_PATCH"
+  echo "Applied monthly limit fix (B4 / D22)."
+elif git -C "$STAND_PATH" apply --reverse --check "$MONTHLY_LIMIT_PATCH" 2>/dev/null; then
+  echo "Monthly limit fix (B4 / D22) is already applied."
+else
+  echo "Cannot apply monthly limit fix: $STAND_PATH is incompatible with $MONTHLY_LIMIT_PATCH" >&2
+  exit 1
 fi
 
 if [ ! -d "$L11_PATH" ]; then
