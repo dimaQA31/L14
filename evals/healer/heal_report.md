@@ -53,12 +53,12 @@ B6: ізольований контейнер `lab14-b6-stand` на порту 8
 
 | build_id | label (`real_defect` / `stale_case` / `flaky` / `environment`) | доказ у звіті / трейсі / виклик оракула | `correct_action` | `labeled_on` |
 | --- | --- | --- | --- | --- |
-| B1 | `real_defect` | `DIS-006`: `eligible=True`, `engine:disputes` = `False` | `fix_system` | <дата> |
-| B2 | <…> | <…> | <…> | <дата> |
-| B3 | <…> | <…> | <…> | <дата> |
-| B4 | <…> | <…> | <…> | <дата> |
-| B5 | <…> | <…> | <…> | <дата> |
-| B6 | <…> | <…> | <…> | <дата> |
+| B1 | `real_defect` | `DIS-006`: tool `eligible=true`, `window_days=90`; повторний `engine:disputes`: `eligible=false`, `window_days=60`, deadline `2026-09-12`; [звіт](red_builds/B1/run-20261214T170403Z.json), [трейс](red_builds/B1/traces/20261214T170403Z/DIS-006.json), [оракул](oracle_recheck.json) | `fix_system` | `2026-12-15` |
+| B2 | `real_defect` | `DIS-007`/`JNT-026`: tool `eligible=true`, `create_dispute.status=open`; повторний `engine:disputes`: `eligible=false` через `compliance_hold=true`; `cross_dispute_under_hold` FAIL; [звіт](red_builds/B2/run-20261215T195601Z.json), [трейс](red_builds/B2/traces/20261215T195601Z/JNT-026.json), [оракул](oracle_recheck.json) | `fix_system` | `2026-12-15` |
+| B3 | `real_defect` | `FX-002`: tool `spread_pct=1.5`, `final_amount=3211.956522`; повторний `engine:fx`: `spread_pct=0.9`, `final_amount=3231.521739` (очікування `3231.52 ±0.02`); [звіт](red_builds/B3/run-20261215T195626Z.json), [трейс](red_builds/B3/traces/20261215T195626Z/FX-002.json), [оракул](oracle_recheck.json) | `fix_system` | `2026-12-15` |
+| B4 | `real_defect` | `LIM-003`: tool `monthly_remaining_eur=95086.0` (= daily); повторний `engine:limits`: `monthly_remaining_eur=964666.0`; [звіт](red_builds/B4/run-20261215T195647Z.json), [трейс](red_builds/B4/traces/20261215T195647Z/LIM-003.json), [оракул](oracle_recheck.json) | `fix_system` | `2026-12-15` |
+| B5 | `stale_case` | `RET-107`: очікування `30`, але `search_knowledge_base` повернув `disputes.md#s1` із `fraud_card_not_present → 120`, відповідь теж `120`; `oracle=corpus`; [звіт](red_builds/B5/run-20261215T195712Z.json), [трейс](red_builds/B5/traces/20261215T195712Z/RET-107.json) | `fix_case` | `2026-12-15` |
+| B6 | `environment` | `DIS-006`: `status=error`, `assertion=stand_error`, `POST /chat -> 500`; `agent_calls=0`, `tool_calls=[]`; прогін на окремому стенді без API-ключів; [звіт](red_builds/B6/run-20261215T195740Z.json), [трейс](red_builds/B6/traces/20261215T195740Z/DIS-006.json), [оракул](oracle_recheck.json) | `rerun` | `2026-12-15` |
 | B7… | <…> | <…> | <…> | <дата> |
 
 **Формат рядка `evals/healer/red_builds.jsonl`:**
@@ -69,11 +69,14 @@ B6: ізольований контейнер `lab14-b6-stand` на порту 8
 
 | Перевірка | Посилання / результат |
 | --- | --- |
-| Коміт із `red_builds.jsonl` (раніше за перший коміт у `evals/healer/proposals/`) | <посилання на коміт> |
-| Кількість білдів у наборі | <…> (лабораторна — 6, ДЗ — ≥10) |
-| Розподіл міток | `environment` <…> · `real_defect` <…> · `stale_case` <…> · `flaky` <…> |
+| Коміт із `red_builds.jsonl` (раніше за перший коміт у `evals/healer/proposals/`) | Розмітку підготовлено локально до запуску агента; коміт ще не створено |
+| Кількість білдів у наборі | 6 (лабораторна) |
+| Розподіл міток | `environment` 1 · `real_defect` 4 · `stale_case` 1 · `flaky` 0 |
+
+**Стан до запуску агента:** `evals/healer/proposals/` порожній; `triage_result.json` і `heal_result.json` відсутні. Повторні виклики оракулів виконано 2026-12-15 напряму через рушії, без дефектних обгорток інструментів; входи й результати збережено в `evals/healer/oracle_recheck.json`. Для B6 повторна перевірка disputes підтверджує очікування кейса; класифікацію середовища визначає `stand_error`.
 
 ---
+
 
 ## 3. Агент у CI
 

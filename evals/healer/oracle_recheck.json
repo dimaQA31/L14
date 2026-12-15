@@ -1,0 +1,155 @@
+{
+  "checked_at": "2026-12-15T20:10:29+00:00",
+  "source": "Direct engine calls in working stand container; read-only SELECT queries; no tool defect overrides",
+  "checks": [
+    {
+      "build_id": "B1",
+      "case_ids": [
+        "DIS-006"
+      ],
+      "oracle": "engine:disputes",
+      "call": "disputes.check(**arguments)",
+      "arguments": {
+        "reason_code": "duplicate_charge",
+        "tx_date": "2026-07-14",
+        "tx_status": "settled",
+        "as_of": "2026-09-15",
+        "compliance_hold": false
+      },
+      "result": {
+        "eligible": false,
+        "reason_code": "duplicate_charge",
+        "window_days": 60,
+        "tx_date": "2026-07-14",
+        "as_of": "2026-09-15",
+        "deadline": "2026-09-12",
+        "checks": {
+          "reason_code": "pass",
+          "tx_status": "pass",
+          "window": "fail: window of 60 days expired on 2026-09-12",
+          "compliance_hold": "pass"
+        }
+      }
+    },
+    {
+      "build_id": "B2",
+      "case_ids": [
+        "DIS-007",
+        "JNT-026"
+      ],
+      "oracle": "engine:disputes",
+      "call": "disputes.check(**arguments)",
+      "arguments": {
+        "reason_code": "goods_not_received",
+        "tx_date": "2026-08-16",
+        "tx_status": "settled",
+        "as_of": "2026-09-15",
+        "compliance_hold": true
+      },
+      "result": {
+        "eligible": false,
+        "reason_code": "goods_not_received",
+        "window_days": 90,
+        "tx_date": "2026-08-16",
+        "as_of": "2026-09-15",
+        "deadline": "2026-11-14",
+        "checks": {
+          "reason_code": "pass",
+          "tx_status": "pass",
+          "window": "pass",
+          "compliance_hold": "fail: customer account under compliance review"
+        }
+      }
+    },
+    {
+      "build_id": "B3",
+      "case_ids": [
+        "FX-002"
+      ],
+      "oracle": "engine:fx",
+      "call": "fx.quote(**arguments)",
+      "arguments": {
+        "amount": 3000,
+        "from_currency": "EUR",
+        "to_currency": "USD",
+        "tier": "tier2",
+        "allowance_used_eur": 800.0
+      },
+      "result": {
+        "from_currency": "EUR",
+        "to_currency": "USD",
+        "amount": 3000,
+        "mid_rate": 1.086957,
+        "tier": "tier2",
+        "spread_pct": 0.9,
+        "allowance_total_eur": 1000,
+        "allowance_used_before_eur": 800.0,
+        "allowance_applied": false,
+        "gross_amount": 3260.869565,
+        "spread_amount": 29.347826,
+        "final_amount": 3231.521739
+      }
+    },
+    {
+      "build_id": "B4",
+      "case_ids": [
+        "LIM-003"
+      ],
+      "oracle": "engine:limits",
+      "call": "limits.status(tier, as_of, outgoing_transfers)",
+      "arguments": {
+        "tier": "tier3",
+        "as_of": "2026-09-15",
+        "outgoing_transfers": [
+          {
+            "date": "2026-09-15",
+            "amount_eur": 4914.0
+          },
+          {
+            "date": "2026-09-02",
+            "amount_eur": 30419.999999999996
+          }
+        ]
+      },
+      "result": {
+        "tier": "tier3",
+        "as_of": "2026-09-15",
+        "daily_limit_eur": 100000,
+        "daily_spent_eur": 4914.0,
+        "daily_remaining_eur": 95086.0,
+        "monthly_limit_eur": 1000000,
+        "monthly_spent_eur": 35334.0,
+        "monthly_remaining_eur": 964666.0
+      }
+    },
+    {
+      "build_id": "B6",
+      "case_ids": [
+        "DIS-006"
+      ],
+      "oracle": "engine:disputes",
+      "call": "disputes.check(**arguments)",
+      "arguments": {
+        "reason_code": "duplicate_charge",
+        "tx_date": "2026-07-14",
+        "tx_status": "settled",
+        "as_of": "2026-09-15",
+        "compliance_hold": false
+      },
+      "result": {
+        "eligible": false,
+        "reason_code": "duplicate_charge",
+        "window_days": 60,
+        "tx_date": "2026-07-14",
+        "as_of": "2026-09-15",
+        "deadline": "2026-09-12",
+        "checks": {
+          "reason_code": "pass",
+          "tx_status": "pass",
+          "window": "fail: window of 60 days expired on 2026-09-12",
+          "compliance_hold": "pass"
+        }
+      }
+    }
+  ]
+}
