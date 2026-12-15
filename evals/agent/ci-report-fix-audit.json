@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-12-15T22:24:51+00:00",
+  "scope": "Regression check of actual workflow shell steps with real B1/B2 fixtures, mocked model responses and mocked gh",
+  "checks": {
+    "daily_removes_committed_stale_reports_before_producing_output": true,
+    "review_reads_downloaded_d19_instead_of_checkout_d26": true,
+    "downloaded_report_traces_are_available": true,
+    "pr_body_remains_data_not_shell_code": true,
+    "missing_report_stops_before_model_and_comment": true,
+    "multiple_reports_stop_before_model_and_comment": true,
+    "yaml_permissions_and_failure_condition_preserved": true,
+    "model_calls": 0,
+    "github_writes": 0
+  },
+  "workflow_sha256": "400dcc0f75ae7d3604ab9f6cb0a803cea63bb7008b1d6d57915794f7dc054657",
+  "live_d19_ci_rerun_verified": true,
+  "live_d19_verified_at": "2026-12-15T22:55:31+00:00",
+  "live_d19_evidence": "evals/agent/ci-live-fixed-audit.json"
+}

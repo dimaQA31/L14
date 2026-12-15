@@ -1,0 +1,62 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "393cda91a4ed",
+  "profile": "clean",
+  "judge_model": "qwen2.5:7b",
+  "rubric_version": "rubric.v1",
+  "elapsed": 8.8,
+  "set": "l03",
+  "gate": "release",
+  "case_filter": [
+    "HUM-002"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-15T21:51:04+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 0,
+  "failed": 0,
+  "errors": 1,
+  "skipped": 1,
+  "total": 1,
+  "machine": {
+    "agent_calls": 1,
+    "tokens_in": 7810,
+    "tokens_out": 585,
+    "tokens_total": 8395,
+    "cost_usd": 0.0
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 11,
+      "failed": 0,
+      "summary": "11 passed in 0.05s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 29,
+      "failed": 0,
+      "summary": "29 passed in 0.04s"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "HUM-002",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "release",
+      "status": "error",
+      "assertion": "judge",
+      "passed": false,
+      "skipped": true,
+      "level": 7,
+      "detail": "ollama unreachable at http://127.0.0.1:11439: <urlopen error [Errno 111] Connection refused>",
+      "checks": [],
+      "trace_file": "reports/traces/20261215T215055Z/HUM-002.json",
+      "answer": "**Next steps:**\nA specialist from our fraud team will contact you shortly (escalation ID: 1) to:\n- Verify the unauthorized transaction\n- Open the formal dispute\n- Investigate the SWIFT payment\n- Work towards recovery\n\nYou can expect to hear from them within the next business day. Keep any evidence o"
+    }
+  ]
+}

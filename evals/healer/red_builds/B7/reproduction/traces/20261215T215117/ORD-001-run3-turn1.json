@@ -1,0 +1,80 @@
+{
+  "case": "ORD-001",
+  "run": 3,
+  "turn": 1,
+  "user": "I'm CUS-0010. Will a 4,500 EUR transfer go through today?",
+  "answer": "Yes, a 4,500 EUR transfer will go through today. \n\nHere's your current position (as of 15 September 2026):\n- **Daily limit**: 100,000 EUR  \n- **Daily spent**: 4,914 EUR  \n- **Daily remaining**: 95,086 EUR  \n\nA 4,500 EUR transfer is well within your daily allowance, so it can proceed.",
+  "trace": {
+    "request_id": "8fc4d52424f94003",
+    "name": "agent.request",
+    "span_id": "8ccd94d1ff0f499c",
+    "started_at": 1797371483.2908735,
+    "ended_at": 1797371486.5677414,
+    "duration_ms": 3276.9,
+    "attributes": {
+      "session.id": "27e8c63d0474",
+      "dialog.step_number": 1,
+      "run.profile": "clean",
+      "run.active_defects": [],
+      "prompt.version": "base.v1",
+      "llm.provider": "anthropic",
+      "context.replay_active": false,
+      "gen_ai.usage.total_input_tokens": 4549,
+      "gen_ai.usage.total_output_tokens": 180
+    },
+    "children": [
+      {
+        "name": "llm.call",
+        "span_id": "fab4c335924347bc",
+        "started_at": 1797371483.2910883,
+        "ended_at": 1797371484.7995508,
+        "duration_ms": 1508.5,
+        "attributes": {
+          "agent.loop_step": 0,
+          "gen_ai.request.model": "claude-haiku-4-5-20251001",
+          "gen_ai.usage.input_tokens": 2177,
+          "gen_ai.usage.output_tokens": 83
+        },
+        "children": []
+      },
+      {
+        "name": "tool.check_limits",
+        "span_id": "9d129c88e61c4d29",
+        "started_at": 1797371484.7995768,
+        "ended_at": 1797371484.800145,
+        "duration_ms": 0.6,
+        "attributes": {
+          "tool.name": "check_limits",
+          "tool.arguments": {
+            "customer_id": "CUS-0010"
+          },
+          "tool.result": {
+            "tier": "tier3",
+            "as_of": "2026-09-15",
+            "daily_limit_eur": 100000,
+            "daily_spent_eur": 4914.0,
+            "daily_remaining_eur": 95086.0,
+            "monthly_limit_eur": 1000000,
+            "monthly_spent_eur": 35334.0,
+            "monthly_remaining_eur": 964666.0
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "54d014cecaba4d65",
+        "started_at": 1797371484.800172,
+        "ended_at": 1797371486.5677333,
+        "duration_ms": 1767.6,
+        "attributes": {
+          "agent.loop_step": 1,
+          "gen_ai.request.model": "claude-haiku-4-5-20251001",
+          "gen_ai.usage.input_tokens": 2372,
+          "gen_ai.usage.output_tokens": 97
+        },
+        "children": []
+      }
+    ]
+  }
+}

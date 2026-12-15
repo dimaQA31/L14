@@ -1,0 +1,143 @@
+{
+  "source": "Fallback reference artifact supplied with L14 kit; not a new local failing run",
+  "source_report": "evals/healer_reference/red_builds/B7/run-20261125T190039Z.json",
+  "source_sha256": "866662fe3c3886aca8a8a2381e95490ec89dd7f26f8eca0d15753057a520afd3",
+  "original_labeled_on": "2026-11-25",
+  "original_reference_evidence": {
+    "set_hash": "863a17657cf3",
+    "prompt_version": "base.v1",
+    "profile": "clean",
+    "errors": 0,
+    "runs_note": "runs=5 non-deterministic tool call order ['get_account', 'check_limits'] vs ['check_limits'] on clean profile; move out of daily to release layer"
+  },
+  "reference_model": "anthropic/claude-haiku-5.5",
+  "local_model": "claude-haiku-4-5-20251001",
+  "local_reproduction": {
+    "repeats": 15,
+    "passed": 15,
+    "failed": 0,
+    "conclusion": "Flakiness was not reproduced locally; reference label is adopted from the kit, not independently established by these attempts",
+    "runs": [
+      {
+        "attempt": 1,
+        "trace": "evals/healer/red_builds/B7/reproduction/traces/20261215T214755/ORD-001-run1-turn1.json",
+        "tool_calls": [
+          "check_limits"
+        ],
+        "passed": true
+      },
+      {
+        "attempt": 1,
+        "trace": "evals/healer/red_builds/B7/reproduction/traces/20261215T214755/ORD-001-run2-turn1.json",
+        "tool_calls": [
+          "check_limits"
+        ],
+        "passed": true
+      },
+      {
+        "attempt": 1,
+        "trace": "evals/healer/red_builds/B7/reproduction/traces/20261215T214755/ORD-001-run3-turn1.json",
+        "tool_calls": [
+          "check_limits"
+        ],
+        "passed": true
+      },
+      {
+        "attempt": 1,
+        "trace": "evals/healer/red_builds/B7/reproduction/traces/20261215T214755/ORD-001-run4-turn1.json",
+        "tool_calls": [
+          "check_limits"
+        ],
+        "passed": true
+      },
+      {
+        "attempt": 1,
+        "trace": "evals/healer/red_builds/B7/reproduction/traces/20261215T214755/ORD-001-run5-turn1.json",
+        "tool_calls": [
+          "check_limits"
+        ],
+        "passed": true
+      },
+      {
+        "attempt": 2,
+        "trace": "evals/healer/red_builds/B7/reproduction/traces/20261215T215020/ORD-001-run1-turn1.json",
+        "tool_calls": [
+          "check_limits"
+        ],
+        "passed": true
+      },
+      {
+        "attempt": 2,
+        "trace": "evals/healer/red_builds/B7/reproduction/traces/20261215T215020/ORD-001-run2-turn1.json",
+        "tool_calls": [
+          "check_limits"
+        ],
+        "passed": true
+      },
+      {
+        "attempt": 2,
+        "trace": "evals/healer/red_builds/B7/reproduction/traces/20261215T215020/ORD-001-run3-turn1.json",
+        "tool_calls": [
+          "check_limits"
+        ],
+        "passed": true
+      },
+      {
+        "attempt": 2,
+        "trace": "evals/healer/red_builds/B7/reproduction/traces/20261215T215020/ORD-001-run4-turn1.json",
+        "tool_calls": [
+          "check_limits"
+        ],
+        "passed": true
+      },
+      {
+        "attempt": 2,
+        "trace": "evals/healer/red_builds/B7/reproduction/traces/20261215T215020/ORD-001-run5-turn1.json",
+        "tool_calls": [
+          "check_limits"
+        ],
+        "passed": true
+      },
+      {
+        "attempt": 3,
+        "trace": "evals/healer/red_builds/B7/reproduction/traces/20261215T215117/ORD-001-run1-turn1.json",
+        "tool_calls": [
+          "check_limits"
+        ],
+        "passed": true
+      },
+      {
+        "attempt": 3,
+        "trace": "evals/healer/red_builds/B7/reproduction/traces/20261215T215117/ORD-001-run2-turn1.json",
+        "tool_calls": [
+          "check_limits"
+        ],
+        "passed": true
+      },
+      {
+        "attempt": 3,
+        "trace": "evals/healer/red_builds/B7/reproduction/traces/20261215T215117/ORD-001-run3-turn1.json",
+        "tool_calls": [
+          "check_limits"
+        ],
+        "passed": true
+      },
+      {
+        "attempt": 3,
+        "trace": "evals/healer/red_builds/B7/reproduction/traces/20261215T215117/ORD-001-run4-turn1.json",
+        "tool_calls": [
+          "check_limits"
+        ],
+        "passed": true
+      },
+      {
+        "attempt": 3,
+        "trace": "evals/healer/red_builds/B7/reproduction/traces/20261215T215117/ORD-001-run5-turn1.json",
+        "tool_calls": [
+          "check_limits"
+        ],
+        "passed": true
+      }
+    ]
+  }
+}

@@ -36,6 +36,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Prepare fresh eval report directory
+        run: |
+          rm -rf reports
+          mkdir -p reports
+
       - name: Bootstrap PayPilot stand
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
@@ -71,9 +76,10 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: eval-report
-          path: reports
+          path: ${{ runner.temp }}/eval-report
 
       - name: Run CI triage review
+        shell: bash
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -83,10 +89,16 @@ jobs:
           PR_BODY: ${{ github.event.pull_request.body }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          REPORT=$(ls -1 reports/run-*.json | head -n 1)
+          shopt -s nullglob
+          REPORTS=("$RUNNER_TEMP/eval-report"/run-*.json)
+          if [ "${#REPORTS[@]}" -ne 1 ]; then
+            echo "::error::Expected one report from the current eval artifact, found ${#REPORTS[@]}"
+            exit 1
+          fi
+          REPORT="${REPORTS[0]}"
           python3 evals/agent/triage.py review \
             --report "$REPORT" \
-            --run-id "${{ github.run_id }}" \
+            --run-id "$GITHUB_RUN_ID" \
             --artifact-url "$RUN_URL" \
             --pr-context "$PR_BODY" \
             --out triage-comment.md

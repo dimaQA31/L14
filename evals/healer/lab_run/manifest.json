@@ -1,0 +1,24 @@
+{
+  "archived_at": "2026-12-15T21:56:04+00:00",
+  "scope": "Original measured B1-B6 results before the homework B1-B10 rerun",
+  "label_commit": "d440d1c",
+  "model": "anthropic/claude-haiku-5.5",
+  "sha256": {
+    "heal_result.json": "135baf878a5e2c83a3a6d1d281fa52a7264335c44ffd23b5579fec96b1a5f367",
+    "score.json": "fcd079a1a8181a7f633bd1affb4400b4d2b67ff8317fc5f7c93cd7ba97145b28",
+    "triage_result.json": "ebd1221c1e0920314695436dcb1d46a5057eecf390693d3fef871b678c077172",
+    "red_builds.jsonl": "5a225d4612411dffb35d270668c067a783f94c9ee15defc574a00048a77a0f48",
+    "proposals/B5.json": "c09368dedfbe1de85443d4a96d62f416b033929e6d92413d1196498326624de9",
+    "proposals/B4.json": "9fefafcdaea09e8ce0888b2b36db29a921b6e92921aaf1555749a093790b8e90",
+    "proposals/B3.json": "8799022e9295ac518fdc8cb3a98d4e0bdd03b5cf87326aa91ca339e5b0cf9ee7",
+    "proposals/B3.md": "5f0809451661e7e4fab555bcec674b9c21efa13f0ddc31d7b461b3f4a987e11c",
+    "proposals/B2.md": "bab008287c47ed2f973f512adb1a38870158aaf7fa3efcd25ea7710ca88aef78",
+    "proposals/B6.md": "b0403590c95298a61be77ce7c8884962745c2ce60f119440452d66d646529927",
+    "proposals/B2.json": "0156bc6af5696aea0cddd305a3ad7dc0f7db121f8508a196e4933a01f79474af",
+    "proposals/B1.md": "cd73e499446addfa90f9eedd52cc53dbb625b47d4e86235e37542c1d198b1a02",
+    "proposals/B1.json": "30489432e8ef2d14b0f9584fe06a4d86abaed2bcfdfbaba3b666362330dd308d",
+    "proposals/B5.md": "e6cd9365e901a0659018eb1105108241d0d79aacc1e4e97b061504a3a526fa5e",
+    "proposals/B4.md": "a8f3dc96609e89a745f5179300707a3020e075e941fd34af090c9ddd108dcfdf",
+    "proposals/B6.json": "33fe6e68208203200851a5a10ef96dea94c508f1565daeb3e4c8c4b90fb59719"
+  }
+}

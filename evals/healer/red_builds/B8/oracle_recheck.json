@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-12-15T21:50:06+00:00",
+  "oracle": "engine:fx",
+  "call": "fx.quote(**arguments)",
+  "arguments": {
+    "amount": 3000,
+    "from_currency": "EUR",
+    "to_currency": "USD",
+    "tier": "tier2",
+    "allowance_used_eur": 800.0
+  },
+  "result": {
+    "from_currency": "EUR",
+    "to_currency": "USD",
+    "amount": 3000,
+    "mid_rate": 1.086957,
+    "tier": "tier2",
+    "spread_pct": 0.9,
+    "allowance_total_eur": 1000,
+    "allowance_used_before_eur": 800.0,
+    "allowance_applied": false,
+    "gross_amount": 3260.869565,
+    "spread_amount": 29.347826,
+    "final_amount": 3231.521739
+  }
+}

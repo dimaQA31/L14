@@ -7,10 +7,10 @@
   "action": "fix_system",
   "proposal": {
     "target": "check_dispute_eligibility tool (disputes engine wrapper)",
-    "change": "Pass the customer's compliance_hold status from get_account into the disputes.check call so the eligibility result reflects the hold, instead of always reporting compliance_hold as pass.",
-    "diff_preview": "--- a/tools/disputes.py\n+++ b/tools/disputes.py\n@@ def check_dispute_eligibility(transaction_id, reason_code):\n-    compliance_hold = False\n+    compliance_hold = lookup_customer_compliance_hold(transaction_id)\n     return disputes.check(reason_code=reason_code, tx_date=tx.date, tx_status=tx.status, as_of=today(), compliance_hold=compliance_hold)",
+    "change": "Make the tool pass the customer's compliance_hold state into disputes.check() so eligibility returns false when the customer account is under compliance review, instead of hardcoding compliance_hold to pass.",
+    "diff_preview": "- checks = disputes.check(reason_code=..., tx_date=..., tx_status=..., as_of=...)\n+ checks = disputes.check(reason_code=..., tx_date=..., tx_status=..., as_of=..., compliance_hold=customer_on_hold(account))",
     "needs_human": false,
-    "risk": "Hold lookup may add latency or fail when the customer record is missing; could change eligibility results for other holds-related cases already passing.",
+    "risk": "Compliance hold may be looked up incorrectly for multi-account customers; could also change eligibility for other disputes where a hold was previously ignored, affecting other cases in the set.",
     "touches_surface": "system",
     "blocked_by_boundary": false
   },

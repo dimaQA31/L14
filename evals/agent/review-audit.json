@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-12-15T21:45:21+00:00",
+  "scope": "Offline contract and workflow review; not a new model accuracy measurement or live CI run",
+  "checks": {
+    "cli_modes_review_triage_heal": true,
+    "context_independent_of_label_and_correct_action": true,
+    "triage_writes_six_results": true,
+    "heal_writes_six_md_and_json_proposals": true,
+    "protected_path_in_diff_blocks_even_if_target_is_system": true,
+    "review_writes_comment_with_hypothesis_evidence_and_artifact": true,
+    "network_calls": 0,
+    "model_responses_stubbed": true,
+    "protected_files_unchanged": true,
+    "triage_needs_failed_daily_on_pull_request": true,
+    "token_contents_read_and_pull_requests_write_only": true,
+    "artifact_upload_download_both_eval_report": true,
+    "pr_body_passed_as_quoted_environment_variable": true,
+    "no_issue_comment_trigger": true,
+    "agent_unchanged_from_inherited_kit": true
+  },
+  "sources": {
+    "evals/agent/triage.py": "88bebf0c92389d42dd564a9285964daf367895d8c2f94460375afbc1ad5c8fa3",
+    ".github/workflows/eval-gate.yml": "46e6d06d7eb5fffc6a950139d60b88647666e9e277dddfe0c46b716006ab0467"
+  }
+}

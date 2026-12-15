@@ -1,0 +1,62 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "e06ef1ba6557",
+  "profile": "clean",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 3.3,
+  "set": "l04",
+  "gate": "daily",
+  "case_filter": [
+    "RET-101"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-15T21:49:53+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 0,
+  "failed": 1,
+  "errors": 0,
+  "skipped": 0,
+  "total": 1,
+  "machine": {
+    "agent_calls": 1,
+    "tokens_in": 4893,
+    "tokens_out": 123,
+    "tokens_total": 5016,
+    "cost_usd": 0.0
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 11,
+      "failed": 0,
+      "summary": "11 passed in 0.02s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 29,
+      "failed": 0,
+      "summary": "29 passed in 0.04s"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "RET-101",
+      "set": "l04",
+      "layer": "retrieval",
+      "gate": "daily",
+      "status": "fail",
+      "assertion": "contains",
+      "passed": false,
+      "skipped": false,
+      "level": 3,
+      "detail": "'2.0%' not in the answer",
+      "checks": [],
+      "trace_file": "reports/traces/20261215T214950Z/RET-101.json",
+      "answer": "Based on the Verta documentation, **the FX spread for a Tier 1 account is 1.5%**.\n\nThis spread is applied over the mid-market rate only after the free monthly conversion allowance of EUR 500 is exhausted."
+    }
+  ]
+}

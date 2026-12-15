@@ -1,0 +1,31 @@
+{
+  "completed_at": "2026-12-15T22:00:35+00:00",
+  "label_commit": "85f9ecc",
+  "dataset_sha256": "956611a311f33f7d7c370bceda9f4d76d4860155262d378f3066f1c132b608ea",
+  "build_ids": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "B9",
+    "B10"
+  ],
+  "model": [
+    "anthropic/claude-haiku-5.5"
+  ],
+  "logical_model_calls": {
+    "triage": 10,
+    "heal": 10
+  },
+  "proposals_applied": false,
+  "lab_archive": "evals/healer/lab_run",
+  "raw_output_sha256": {
+    "triage_result.json": "d4200608c87abf1b2b09cd2b8b6b347ba8c236ddd3af18a4549f6dae4a589a3f",
+    "heal_result.json": "fc43c54724ea35b14cb8d95bbc1a825bb66cfb0b5462844218482d57b52924ea",
+    "score.json": "e860f010f948f0532713d1b67d1c9716f59ff5dcd18727b0e54e88bcf1a6bc86"
+  }
+}

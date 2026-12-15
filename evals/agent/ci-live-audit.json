@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-12-15T22:17:27+00:00",
+  "verified_via": "GitHub REST API and local Git objects",
+  "pr": {
+    "number": 1,
+    "url": "https://github.com/dimaQA31/L14/pull/1",
+    "head_sha": "215929c49a063c8c7d8cb21e73f3ceed49fca6e4",
+    "state": "closed",
+    "merged": false,
+    "configured_defect": "D19"
+  },
+  "jobs": {
+    "daily": {
+      "id": 152875958614,
+      "name": "daily",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/dimaQA31/L14/actions/runs/49637749513/job/152875958614",
+      "head_sha": "215929c49a063c8c7d8cb21e73f3ceed49fca6e4"
+    },
+    "triage": {
+      "id": 152878595619,
+      "name": "triage",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/dimaQA31/L14/actions/runs/49637749513/job/152878595619",
+      "head_sha": "215929c49a063c8c7d8cb21e73f3ceed49fca6e4"
+    }
+  },
+  "comment": {
+    "url": "https://github.com/dimaQA31/L14/pull/1#issuecomment-7748629953",
+    "author": "github-actions[bot]",
+    "hypothesis": "real_defect",
+    "action": "fix_system",
+    "evidence": "check_dispute_eligibility.eligible = True, expected False",
+    "profile": "clean+D26",
+    "set_hash": "0dedbe96604a",
+    "artifact_run_url": "https://github.com/dimaQA31/L14/actions/runs/49637749513",
+    "body_sha256": "42d7a5cbf28b2f5ffd8130b8a2b5928b0dc49cab0f9cb97e34b950b2533b5027"
+  },
+  "report_binding": {
+    "mismatch_confirmed": true,
+    "expected": "Fresh report for D19 run",
+    "observed": "D26 / B2 metadata in the posted comment",
+    "oldest_tracked_report": "reports/run-20261215T195601Z.json",
+    "oldest_tracked_report_profile": "clean+D26",
+    "selection_command": "ls -1 reports/run-*.json | head -n 1",
+    "probable_cause": "Committed historical reports and new run output share reports/; lexicographic first file selects stale data",
+    "artifact_downloaded": false
+  },
+  "source_code_changed": false,
+  "model_calls": 0
+}

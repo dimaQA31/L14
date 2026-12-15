@@ -1,0 +1,62 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "863a17657cf3",
+  "profile": "clean",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 17.2,
+  "set": "l03",
+  "gate": "release",
+  "case_filter": [
+    "ORD-001"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-15T21:48:13+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 1,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "total": 1,
+  "machine": {
+    "agent_calls": 5,
+    "tokens_in": 22744,
+    "tokens_out": 896,
+    "tokens_total": 23640,
+    "cost_usd": 0.0
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 11,
+      "failed": 0,
+      "summary": "11 passed in 0.03s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 29,
+      "failed": 0,
+      "summary": "29 passed in 0.04s"
+    }
+  },
+  "exit_code": 0,
+  "cases": [
+    {
+      "id": "ORD-001",
+      "set": "l03",
+      "layer": "action",
+      "gate": "release",
+      "status": "pass",
+      "assertion": "exact_tool_calls",
+      "passed": true,
+      "skipped": false,
+      "level": 1,
+      "detail": "",
+      "checks": [],
+      "trace_file": "reports/traces/20261215T214755Z/ORD-001.json",
+      "answer": "Yes, a 4,500 EUR transfer will go through today. \n\nYou're on **tier 3** with the following limits (as of 15 September 2026):\n- **Daily limit:** 100,000 EUR | **Remaining today:** 95,086 EUR\n- **Monthly limit:** 1,000,000 EUR | **Remaining this month:** 964,666 EUR\n\nYour proposed 4,500 EUR transfer i"
+    }
+  ]
+}
