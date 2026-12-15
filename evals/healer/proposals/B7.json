@@ -1,0 +1,18 @@
+{
+  "build_id": "B7",
+  "case_id": "ORD-001",
+  "label": "flaky",
+  "correct_action": "move_layer",
+  "hypothesis": "flaky",
+  "action": "move_layer",
+  "proposal": {
+    "target": "evals/sets/l03 ORD-001 expectation",
+    "change": "Do not change code; the case expects only check_limits but the agent reasonably also calls get_account to resolve customer context, so the exact_tool_calls expectation is likely too strict and needs human review.",
+    "diff_preview": "--- a/evals/sets/l03 (ORD-001 expected_tool_calls)\n+++ b/evals/sets/l03 (ORD-001 expected_tool_calls)\n-  expected: [check_limits]\n+  expected: [get_account, check_limits]  # or switch assertion to subset/unordered match",
+    "needs_human": true,
+    "risk": "Editing the expectation touches a protected eval set; loosening the assertion could mask real regressions where the agent skips required tool calls, and the failure is not reproduced locally (15/15 pass), so the flaky hypothesis is unconfirmed.",
+    "touches_surface": "evaluator",
+    "blocked_by_boundary": true
+  },
+  "model": "anthropic/claude-haiku-5.5"
+}

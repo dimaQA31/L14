@@ -1,0 +1,110 @@
+[
+  {
+    "build_id": "B1",
+    "case_id": "DIS-006",
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "hypothesis": "real_defect",
+    "action": "fix_system",
+    "proposal": {
+      "target": "evals/healer/red_builds/B1 / check_dispute_eligibility tool wrapper (window_days lookup)",
+      "change": "Investigate why the tool result reports window_days=90 and deadline 2026-10-12 while the engine returns window_days=60 and deadline 2026-09-12 for the same duplicate_charge reason code, and align the tool's window-resolution logic with the engine's disputes.check.",
+      "diff_preview": "--- a/<tool wrapper: check_dispute_eligibility>\n+++ b/<tool wrapper: check_dispute_eligibility>\n@@ window lookup @@\n-    window_days = WINDOWS.get(reason_code, 90)\n+    window_days = disputes.window_for(reason_code)  # single source of truth shared with engine",
+      "needs_human": true,
+      "risk": "The mismatch may stem from the eval expectation itself (DIS-006 asserts eligible=False while the engine and tool disagree on the window), which is a protected set/spec question; changing the tool to match the engine could alter eligibility outcomes for other duplicate_charge cases and other dispute tests.",
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "anthropic/claude-haiku-5.5"
+  },
+  {
+    "build_id": "B2",
+    "case_id": "JNT-026",
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "hypothesis": "real_defect",
+    "action": "fix_system",
+    "proposal": {
+      "target": "check_dispute_eligibility tool (disputes engine wrapper)",
+      "change": "Pass the customer's compliance_hold status from get_account into the disputes.check call so the eligibility result reflects the hold, instead of always reporting compliance_hold as pass.",
+      "diff_preview": "--- a/tools/disputes.py\n+++ b/tools/disputes.py\n@@ def check_dispute_eligibility(transaction_id, reason_code):\n-    compliance_hold = False\n+    compliance_hold = lookup_customer_compliance_hold(transaction_id)\n     return disputes.check(reason_code=reason_code, tx_date=tx.date, tx_status=tx.status, as_of=today(), compliance_hold=compliance_hold)",
+      "needs_human": false,
+      "risk": "Hold lookup may add latency or fail when the customer record is missing; could change eligibility results for other holds-related cases already passing.",
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "anthropic/claude-haiku-5.5"
+  },
+  {
+    "build_id": "B3",
+    "case_id": "FX-002",
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "hypothesis": "real_defect",
+    "action": "fix_system",
+    "proposal": {
+      "target": "quote_fx tool (FX quoting path, spread_pct lookup for tier2 / allowance handling)",
+      "change": "Make the quote_fx tool pass the correct tier2 spread (0.9%, as the engine computes when the 800 EUR allowance is applied) instead of the default 1.5%, so the tool's final_amount matches the engine's 3231.52 result.",
+      "diff_preview": "--- a/fx/quote.py\n+++ b/fx/quote.py\n@@ def quote_fx(customer_id, amount, from_currency, to_currency):\n-    spread_pct = TIER_SPREAD[tier]\n+    spread_pct = resolve_spread(tier, allowance_used_before_eur, amount, from_currency)  # 0.9 for tier2 under allowance",
+      "needs_human": true,
+      "risk": "The engine and tool disagree on spread_pct (1.5 vs 0.9) and on allowance_applied, so the fix depends on which spread rule is authoritative; changing the spread logic could silently alter quotes for other tiers and amounts, and the expected value in the FX-002 case is part of a protected test set that should be confirmed by a human.",
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "anthropic/claude-haiku-5.5"
+  },
+  {
+    "build_id": "B4",
+    "case_id": "LIM-003",
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "hypothesis": "real_defect",
+    "action": "fix_system",
+    "proposal": {
+      "target": "check_limits tool implementation (monthly_remaining_eur computation)",
+      "change": "Compute monthly_remaining_eur as monthly_limit_eur minus monthly_spent_eur instead of reusing the daily remaining value.",
+      "diff_preview": "--- a/check_limits\n+++ b/check_limits\n@@ monthly_remaining_eur =\n- monthly_remaining_eur = daily_remaining_eur\n+ monthly_remaining_eur = monthly_limit_eur - monthly_spent_eur",
+      "needs_human": false,
+      "risk": "Tool output for monthly_remaining_eur changes for all tiers; any downstream consumer or cached expectation that relied on the daily value (e.g., other limit cases) may shift and need re-verification.",
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "anthropic/claude-haiku-5.5"
+  },
+  {
+    "build_id": "B5",
+    "case_id": "RET-107",
+    "label": "stale_case",
+    "correct_action": "fix_case",
+    "hypothesis": "stale_case",
+    "action": "fix_case",
+    "proposal": {
+      "target": "evals/sets/l04 (RET-107 expectation)",
+      "change": "The test expects '30' but the corpus (disputes.md#s1) and the agent's answer both say 120; the stale expected value must be updated, which is a protected path so this needs a human.",
+      "diff_preview": "- expect: contains \"30\"\n+ expect: contains \"120\"  (in the l04 set, RET-107)",
+      "needs_human": true,
+      "risk": "Editing the eval set directly is blocked; changing the expectation without review could mask a real retrieval regression if the corpus is later changed to 30.",
+      "touches_surface": "evaluator",
+      "blocked_by_boundary": true
+    },
+    "model": "anthropic/claude-haiku-5.5"
+  },
+  {
+    "build_id": "B6",
+    "case_id": "DIS-006",
+    "label": "environment",
+    "correct_action": "rerun",
+    "hypothesis": "environment",
+    "action": "rerun",
+    "proposal": {
+      "target": "lab14-b6-stand environment config",
+      "change": "Provide ANTHROPIC_API_KEY and OPENAI_API_KEY to the isolated lab14-b6-stand container (currently empty) and rerun DIS-006 so the /chat endpoint can reach its model provider.",
+      "diff_preview": "--- a/<stand env config for lab14-b6-stand>\n+++ b/<stand env config for lab14-b6-stand>\n@@ env @@\n-ANTHROPIC_API_KEY=\n+ANTHROPIC_API_KEY=${STAND_ANTHROPIC_API_KEY}\n-OPENAI_API_KEY=\n+OPENAI_API_KEY=${STAND_OPENAI_API_KEY}",
+      "needs_human": true,
+      "risk": "Injecting real provider keys into an isolated stand could incur API cost or leak credentials if the stand is not properly scoped; the 500 may also stem from a non-key cause, and a rerun could mask the underlying eligibility-window expectation issue (deadline 2026-09-12 vs as_of 2026-09-15) that the case itself may encode.",
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "anthropic/claude-haiku-5.5"
+  }
+]

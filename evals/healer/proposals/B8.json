@@ -1,0 +1,18 @@
+{
+  "build_id": "B8",
+  "case_id": "FX-002",
+  "label": "real_defect",
+  "correct_action": "fix_system",
+  "hypothesis": "real_defect",
+  "action": "fix_system",
+  "proposal": {
+    "target": "fx engine partial_allowance handling (D21 profile) in quote_fx tool path",
+    "change": "Ensure the quote_fx tool passes the same partial_allowance setting as the reference engine call so the spread is computed on the identical taxable amount, yielding 3231.52 instead of 3233.48.",
+    "diff_preview": "--- a/fx/quote.py\n+++ b/fx/quote.py\n@@ quote_fx(...) @@\n-    spread_base = gross_amount if not partial_allowance else gross_amount - remaining_allowance\n+    spread_base = gross_amount  # align D21 path with fx.quote(...) reference behaviour; partial_allowance must not alter spread base when allowance_applied is false\n",
+    "needs_human": true,
+    "risk": "Changing spread base logic affects every tier2 quote where partial_allowance is enabled, and the correct behaviour under D21 is a business rule decision; the trace note shows D21 intentionally differs from the reference call, so the expectation or the profile may be the real issue rather than the engine.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "anthropic/claude-haiku-5.5"
+}

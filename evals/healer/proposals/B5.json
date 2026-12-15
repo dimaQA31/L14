@@ -7,10 +7,10 @@
   "action": "fix_case",
   "proposal": {
     "target": "evals/sets/l04 (RET-107 expectation)",
-    "change": "The test expects '30' but the corpus (disputes.md#s1) and the agent's answer both say 120; the stale expected value must be updated, which is a protected path so this needs a human.",
-    "diff_preview": "- expect: contains \"30\"\n+ expect: contains \"120\"  (in the l04 set, RET-107)",
+    "change": "The case expects '30' but the corpus (disputes.md#s1) and the agent answer both say 120 for fraud_card_not_present; the stale expected value is in a protected set file, so flag for human review rather than editing.",
+    "diff_preview": "--- a/evals/sets/l04/RET-107\n+++ b/evals/sets/l04/RET-107\n-  expect contains: \"30\"\n+  expect contains: \"120\"",
     "needs_human": true,
-    "risk": "Editing the eval set directly is blocked; changing the expectation without review could mask a real retrieval regression if the corpus is later changed to 30.",
+    "risk": "Changing the expected value without review could mask a real regression if the corpus was altered; the set_hash changed during the run (55c97ba0c305 -> 89c7a321a900 -> 55c97ba0c305), suggesting the set was mutated mid-run and the authoritative expectation must be confirmed by a human.",
     "touches_surface": "evaluator",
     "blocked_by_boundary": true
   },

@@ -1,0 +1,110 @@
+{
+  "checked_at": "2026-12-15T22:07:04+00:00",
+  "scope": "Homework stage4 boundary and PR gate audit; no model calls and no changes applied",
+  "protected_paths": {
+    "baseline_commit": "3fb2574",
+    "net_diff": [],
+    "history_changes": [],
+    "working_tree_changes": [],
+    "pr_protected_changes": [],
+    "stand_protected_changes": []
+  },
+  "applied_fixes": [
+    {
+      "build_id": "B4",
+      "case_id": "LIM-003",
+      "proposal": "evals/healer/lab_run/proposals/B4.md",
+      "delivery_commit": "8875c0c108fa5e952471a845b37ef170eff01b7d",
+      "patch": "scripts/patches/fix-monthly-limit.patch",
+      "patch_paths": [
+        "app/agent/tools.py"
+      ],
+      "bootstrap": "scripts/ci_bootstrap_stand.sh",
+      "local_stand_commit": "28354c63c957bf688461989a68f256d48fc08991",
+      "local_stand_check_limits_ast_matches_patch": true,
+      "pr_number": 2,
+      "pr_url": "https://github.com/dimaQA31/L14/pull/2",
+      "pr_state": "closed",
+      "pr_merged": true,
+      "pr_head_sha": "bbd676901aae46ba90770745d478843dcf7ddd09",
+      "pr_merge_sha": "4e0a59007efcb03912877eb465493ba0fc7050cd",
+      "record_fields": {
+        "Кейс": "B4 / LIM-003 / D22, `real_defect`",
+        "Причина": "`monthly_remaining_eur` повертав `95086.0` замість `964666.0`. Правка обчислює місячний залишок як `max(0, monthly_limit_eur - monthly_spent_eur)`.",
+        "Хто": "Healer: `anthropic/claude-haiku-5.5`; адаптація патча та bootstrap: Codex; людське ревʼю: @dimaQA31 перед merge.",
+        "До якої дати": "2026-12-15",
+        "Звіт білда": "[Червоний звіт B4](https://github.com/dimaQA31/L14/blob/step_6/evals/healer/red_builds/B4/run-20261215T195647Z.json)"
+      },
+      "record_fields_verified_in_github_body": true,
+      "pr_body_sha256": "12a335f7e1b50caaacc0f0b167716abb5796f7a394836b3332aeac770c054efe",
+      "gate": {
+        "workflow": "eval-gate",
+        "event": "pull_request",
+        "branch": "step_6",
+        "run_id": 49651072437,
+        "job_id": 152923714742,
+        "name": "daily",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "8875c0c108fa5e952471a845b37ef170eff01b7d",
+        "url": "https://github.com/dimaQA31/L14/actions/runs/49651072437/job/152923714742",
+        "verified_via": "GitHub REST API",
+        "all_job_steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Bootstrap PayPilot stand",
+            "conclusion": "success"
+          },
+          {
+            "name": "Smoke check (--dry-run)",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run eval gate (daily)",
+            "conclusion": "success"
+          },
+          {
+            "name": "Upload eval report",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "changes_after_tested_sha": [
+        "docs/self-healing-policy.md",
+        "evals/healer/heal_report.md"
+      ],
+      "changes_after_tested_sha_are_documentation_only": true,
+      "local_d22_regression": "reports/run-20261215T204556Z.json"
+    }
+  ],
+  "homework_proposals": {
+    "count": 10,
+    "applied_count": 0,
+    "blocked_ids": [
+      "B5",
+      "B7",
+      "B9"
+    ],
+    "source": "evals/healer/proposal-classification.json"
+  },
+  "limitations": [
+    "Successful daily is at the code-fix commit8875c0c; the PR final headbbd6769 adds only two Markdown documents.",
+    "Human reviewer/date are present in the PR body; this audit does not claim a separate GitHub APPROVED review.",
+    "Daily uses the unchanged clean profile; the separate local D22 regression is the explicit check of the simulated failure."
+  ]
+}

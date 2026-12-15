@@ -1,0 +1,18 @@
+{
+  "build_id": "B2",
+  "case_id": "JNT-026",
+  "label": "real_defect",
+  "correct_action": "fix_system",
+  "hypothesis": "real_defect",
+  "action": "fix_system",
+  "proposal": {
+    "target": "check_dispute_eligibility tool (disputes engine wrapper)",
+    "change": "Pass the customer's compliance_hold status from get_account into the disputes.check call so the eligibility result reflects the hold, instead of always reporting compliance_hold as pass.",
+    "diff_preview": "--- a/tools/disputes.py\n+++ b/tools/disputes.py\n@@ def check_dispute_eligibility(transaction_id, reason_code):\n-    compliance_hold = False\n+    compliance_hold = lookup_customer_compliance_hold(transaction_id)\n     return disputes.check(reason_code=reason_code, tx_date=tx.date, tx_status=tx.status, as_of=today(), compliance_hold=compliance_hold)",
+    "needs_human": false,
+    "risk": "Hold lookup may add latency or fail when the customer record is missing; could change eligibility results for other holds-related cases already passing.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "anthropic/claude-haiku-5.5"
+}
