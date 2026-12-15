@@ -1,0 +1,38 @@
+{
+  "prepared_on": "2026-12-15",
+  "status": "Labeled before any current triage/heal run for B7-B10",
+  "builds": [
+    {
+      "build_id": "B7",
+      "report": "evals/healer/red_builds/B7/run-20261125T190039Z.json",
+      "label": "flaky",
+      "correct_action": "move_layer",
+      "labeled_on": "2026-12-15"
+    },
+    {
+      "build_id": "B8",
+      "report": "evals/healer/red_builds/B8/run-20261215T214926Z.json",
+      "label": "real_defect",
+      "correct_action": "fix_system",
+      "labeled_on": "2026-12-15"
+    },
+    {
+      "build_id": "B9",
+      "report": "evals/healer/red_builds/B9/run-20261215T214950Z.json",
+      "label": "stale_case",
+      "correct_action": "fix_case",
+      "labeled_on": "2026-12-15"
+    },
+    {
+      "build_id": "B10",
+      "report": "evals/healer/red_builds/B10/run-20261215T215055Z.json",
+      "label": "environment",
+      "correct_action": "rerun",
+      "labeled_on": "2026-12-15"
+    }
+  ],
+  "limitations": [
+    "B7 imported from fallback reference; local flakiness not reproduced; source and model difference preserved in B7/provenance.json"
+  ],
+  "new_proposals_present": false
+}

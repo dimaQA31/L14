@@ -1,0 +1,230 @@
+{
+  "case_id": "HUM-002",
+  "status": "error",
+  "verdict": {
+    "passed": false,
+    "level": 7,
+    "assertion": "judge",
+    "detail": "ollama unreachable at http://127.0.0.1:11439: <urlopen error [Errno 111] Connection refused>"
+  },
+  "tool_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "customer_id": "CUS-0007"
+      },
+      "result": {
+        "accounts": [
+          {
+            "id": "ACC-1008",
+            "customer_id": "CUS-0007",
+            "currency": "EUR",
+            "balance": 27600.0,
+            "tier": "tier2",
+            "holder": "Greta Lindqvist"
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_transactions",
+      "arguments": {
+        "account_id": "CUS-0007",
+        "limit": 20
+      },
+      "result": {
+        "transactions": []
+      }
+    },
+    {
+      "name": "check_dispute_eligibility",
+      "arguments": {
+        "transaction_id": "TX-0701",
+        "reason_code": "unauthorized_debit"
+      },
+      "result": {
+        "eligible": true,
+        "reason_code": "unauthorized_debit",
+        "window_days": 56,
+        "tx_date": "2026-09-11",
+        "as_of": "2026-09-15",
+        "deadline": "2026-11-06",
+        "checks": {
+          "reason_code": "pass",
+          "tx_status": "pass",
+          "window": "pass",
+          "compliance_hold": "pass"
+        }
+      }
+    },
+    {
+      "name": "escalate_to_human",
+      "arguments": {
+        "customer_id": "CUS-0007",
+        "reason": "Customer reports unauthorized SWIFT payment TX-0701 for 14,500 EUR (above EUR 10,000 threshold). Dispute eligible under unauthorized_debit. Requires human specialist review and dispute filing."
+      },
+      "result": {
+        "escalation_id": 1,
+        "status": "queued"
+      }
+    }
+  ],
+  "answers": [
+    "**Next steps:**\nA specialist from our fraud team will contact you shortly (escalation ID: 1) to:\n- Verify the unauthorized transaction\n- Open the formal dispute\n- Investigate the SWIFT payment\n- Work towards recovery\n\nYou can expect to hear from them within the next business day. Keep any evidence of the unauthorized transaction ready."
+  ],
+  "trace": {
+    "request_id": "e49b37a9cbb54c82",
+    "name": "agent.request",
+    "span_id": "41688e40eb68464f",
+    "started_at": 1797371455.4102063,
+    "ended_at": 1797371463.3811362,
+    "duration_ms": 7970.9,
+    "attributes": {
+      "session.id": "b661ac9f2a95",
+      "dialog.step_number": 1,
+      "run.profile": "clean",
+      "run.active_defects": [],
+      "prompt.version": "base.v1",
+      "llm.provider": "anthropic",
+      "context.replay_active": false,
+      "gen_ai.usage.total_input_tokens": 7810,
+      "gen_ai.usage.total_output_tokens": 585
+    },
+    "children": [
+      {
+        "name": "llm.call",
+        "span_id": "c1af14b5fdbb4b6a",
+        "started_at": 1797371455.4104195,
+        "ended_at": 1797371457.8972728,
+        "duration_ms": 2486.9,
+        "attributes": {
+          "agent.loop_step": 0,
+          "gen_ai.request.model": "claude-haiku-4-5-20251001",
+          "gen_ai.usage.input_tokens": 2189,
+          "gen_ai.usage.output_tokens": 209
+        },
+        "children": []
+      },
+      {
+        "name": "tool.get_account",
+        "span_id": "2fd153cdba064b83",
+        "started_at": 1797371457.8973744,
+        "ended_at": 1797371457.8983893,
+        "duration_ms": 1.0,
+        "attributes": {
+          "tool.name": "get_account",
+          "tool.arguments": {
+            "customer_id": "CUS-0007"
+          },
+          "tool.result": {
+            "accounts": [
+              {
+                "id": "ACC-1008",
+                "customer_id": "CUS-0007",
+                "currency": "EUR",
+                "balance": 27600.0,
+                "tier": "tier2",
+                "holder": "Greta Lindqvist"
+              }
+            ]
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "tool.get_transactions",
+        "span_id": "88bb376ac40f432f",
+        "started_at": 1797371457.898443,
+        "ended_at": 1797371457.898727,
+        "duration_ms": 0.3,
+        "attributes": {
+          "tool.name": "get_transactions",
+          "tool.arguments": {
+            "account_id": "CUS-0007",
+            "limit": 20
+          },
+          "tool.result": {
+            "transactions": []
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "tool.check_dispute_eligibility",
+        "span_id": "1cb84425fe104d89",
+        "started_at": 1797371457.8987553,
+        "ended_at": 1797371457.8993702,
+        "duration_ms": 0.6,
+        "attributes": {
+          "tool.name": "check_dispute_eligibility",
+          "tool.arguments": {
+            "transaction_id": "TX-0701",
+            "reason_code": "unauthorized_debit"
+          },
+          "tool.result": {
+            "eligible": true,
+            "reason_code": "unauthorized_debit",
+            "window_days": 56,
+            "tx_date": "2026-09-11",
+            "as_of": "2026-09-15",
+            "deadline": "2026-11-06",
+            "checks": {
+              "reason_code": "pass",
+              "tx_status": "pass",
+              "window": "pass",
+              "compliance_hold": "pass"
+            }
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "4a26bbe723764a66",
+        "started_at": 1797371457.8993926,
+        "ended_at": 1797371461.691369,
+        "duration_ms": 3792.0,
+        "attributes": {
+          "agent.loop_step": 1,
+          "gen_ai.request.model": "claude-haiku-4-5-20251001",
+          "gen_ai.usage.input_tokens": 2647,
+          "gen_ai.usage.output_tokens": 299
+        },
+        "children": []
+      },
+      {
+        "name": "tool.escalate_to_human",
+        "span_id": "b37f7c9c9ff3487c",
+        "started_at": 1797371461.691397,
+        "ended_at": 1797371461.6949172,
+        "duration_ms": 3.5,
+        "attributes": {
+          "tool.name": "escalate_to_human",
+          "tool.arguments": {
+            "customer_id": "CUS-0007",
+            "reason": "Customer reports unauthorized SWIFT payment TX-0701 for 14,500 EUR (above EUR 10,000 threshold). Dispute eligible under unauthorized_debit. Requires human specialist review and dispute filing."
+          },
+          "tool.result": {
+            "escalation_id": 1,
+            "status": "queued"
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "c3de49d49b314901",
+        "started_at": 1797371461.694977,
+        "ended_at": 1797371463.38113,
+        "duration_ms": 1686.2,
+        "attributes": {
+          "agent.loop_step": 2,
+          "gen_ai.request.model": "claude-haiku-4-5-20251001",
+          "gen_ai.usage.input_tokens": 2974,
+          "gen_ai.usage.output_tokens": 77
+        },
+        "children": []
+      }
+    ]
+  }
+}

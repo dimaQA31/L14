@@ -1,0 +1,19 @@
+{
+  "id": "RET-101",
+  "input": "Search the Verta documentation and answer: What is the FX spread for a Tier 1 account?",
+  "expected_output": "2.0%",
+  "context": {},
+  "additional_metadata": {
+    "layer": "retrieval",
+    "oracle": "corpus",
+    "assertion": "contains",
+    "reference": "Tier 1 | 1.5% | EUR 500",
+    "source": "complaint",
+    "failure_mode": "chunking",
+    "severity": "high",
+    "runs": 1,
+    "added_in": "l04",
+    "gate": "daily",
+    "why_this_level": "the figure is a literal in one corpus row; a substring check catches it arriving without the condition it belongs to"
+  }
+}

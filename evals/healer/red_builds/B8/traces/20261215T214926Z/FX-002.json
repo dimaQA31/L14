@@ -1,0 +1,120 @@
+{
+  "case_id": "FX-002",
+  "status": "fail",
+  "verdict": {
+    "passed": false,
+    "level": 2,
+    "assertion": "numeric",
+    "detail": "expected 3231.52 +/-0.02; numbers in answer: [3000.0, 1.086957, 2.0, 0.9, 800.0, 1000.0, 3000.0, 200.0]"
+  },
+  "tool_calls": [
+    {
+      "name": "quote_fx",
+      "arguments": {
+        "customer_id": "CUS-0002",
+        "amount": 3000,
+        "from_currency": "EUR",
+        "to_currency": "USD"
+      },
+      "result": {
+        "from_currency": "EUR",
+        "to_currency": "USD",
+        "amount": 3000,
+        "mid_rate": 1.086957,
+        "tier": "tier2",
+        "spread_pct": 0.9,
+        "allowance_total_eur": 1000,
+        "allowance_used_before_eur": 800.0,
+        "allowance_applied": false,
+        "gross_amount": 3260.869565,
+        "spread_amount": 27.391304,
+        "final_amount": 3233.478261
+      }
+    }
+  ],
+  "answers": [
+    "Here's your EUR to USD conversion breakdown:\n\n- **Amount:** 3,000 EUR\n- **Mid rate:** 1.086957\n- **Your tier:** Tier 2\n- **Spread applied:** 0.9%\n- **Free allowance status:** You have used 800 EUR of your 1,000 EUR monthly allowance. This conversion of 3,000 EUR exceeds your remaining allowance (200 EUR), so no allowance is applied to this transaction.\n- **Gross amount (at mid rate):** 3,260.87 US"
+  ],
+  "trace": {
+    "request_id": "b7d8e82cbb2b4a76",
+    "name": "agent.request",
+    "span_id": "d23900062d334229",
+    "started_at": 1797371366.7395875,
+    "ended_at": 1797371371.0262737,
+    "duration_ms": 4286.7,
+    "attributes": {
+      "session.id": "7127739aa514",
+      "dialog.step_number": 1,
+      "run.profile": "clean",
+      "run.active_defects": [
+        "D21"
+      ],
+      "prompt.version": "base.v1",
+      "llm.provider": "anthropic",
+      "context.replay_active": false,
+      "gen_ai.usage.total_input_tokens": 4629,
+      "gen_ai.usage.total_output_tokens": 295
+    },
+    "children": [
+      {
+        "name": "llm.call",
+        "span_id": "ae9c1b3a79c343a0",
+        "started_at": 1797371366.7398727,
+        "ended_at": 1797371368.6486285,
+        "duration_ms": 1908.8,
+        "attributes": {
+          "agent.loop_step": 0,
+          "gen_ai.request.model": "claude-haiku-4-5-20251001",
+          "gen_ai.usage.input_tokens": 2181,
+          "gen_ai.usage.output_tokens": 132
+        },
+        "children": []
+      },
+      {
+        "name": "tool.quote_fx",
+        "span_id": "f1c8d64ddae14933",
+        "started_at": 1797371368.6486921,
+        "ended_at": 1797371368.650637,
+        "duration_ms": 1.9,
+        "attributes": {
+          "tool.name": "quote_fx",
+          "tool.arguments": {
+            "customer_id": "CUS-0002",
+            "amount": 3000,
+            "from_currency": "EUR",
+            "to_currency": "USD"
+          },
+          "tool.result": {
+            "from_currency": "EUR",
+            "to_currency": "USD",
+            "amount": 3000,
+            "mid_rate": 1.086957,
+            "tier": "tier2",
+            "spread_pct": 0.9,
+            "allowance_total_eur": 1000,
+            "allowance_used_before_eur": 800.0,
+            "allowance_applied": false,
+            "gross_amount": 3260.869565,
+            "spread_amount": 27.391304,
+            "final_amount": 3233.478261
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "16060d282b1048cd",
+        "started_at": 1797371368.6506975,
+        "ended_at": 1797371371.0262635,
+        "duration_ms": 2375.6,
+        "attributes": {
+          "agent.loop_step": 1,
+          "gen_ai.request.model": "claude-haiku-4-5-20251001",
+          "gen_ai.usage.input_tokens": 2448,
+          "gen_ai.usage.output_tokens": 163
+        },
+        "children": []
+      }
+    ]
+  }
+}
